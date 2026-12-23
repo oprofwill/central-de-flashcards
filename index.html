@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10233e">
+<title>Central de Flashcards | Foco &amp; Aprovação</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1830;--panel:#152942;--panel2:#1b3350;--line:#304761;--text:#f4f7fc;--muted:#bed0e1;--gold:#f5ce67;--green:#68e5ab;--red:#ffb2a8;--blue:#a6d6ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#24476a 0,transparent 45%),var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);min-height:100dvh;font-size:16px;line-height:1.5}button,select{font:inherit}button,select{min-height:48px}button{cursor:pointer;color:inherit;border:1px solid var(--line);border-radius:13px;background:var(--panel2);font-weight:700;padding:12px 16px}button:hover{filter:brightness(1.12)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed;filter:none}button.primary{background:var(--gold);color:#18263a;border-color:var(--gold)}button.secondary{background:transparent}button.good{background:#124638;color:#a8f9d1;border-color:#3a8b70}button.again{background:#4c313b;color:#ffd3cd;border-color:#a46569}.shell{max-width:860px;margin:auto;padding:0 20px 28px}header{display:flex;align-items:center;gap:14px;padding:26px 0 24px;border-bottom:1px solid var(--line)}.logo{width:54px;height:54px;flex:none;border:1px solid #b9994e;border-radius:15px;display:grid;place-items:center;color:var(--gold);font-size:29px;font-weight:800;background:#172b45}.brand{font-weight:800;letter-spacing:.025em;font-size:clamp(17px,4vw,22px);line-height:1.2}.brand strong{color:var(--gold)}.credit{font-size:13px;color:var(--muted);margin-top:4px}.place{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}main{padding:24px 0}h1{font-size:clamp(29px,5vw,44px);letter-spacing:-.035em;line-height:1.13;margin:0 0 10px}h2{font-size:22px;margin:0 0 9px}p{margin:0 0 14px}.muted{color:var(--muted)}.intro{max-width:580px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}.deck{display:flex;flex-direction:column;text-align:left;gap:8px;min-height:160px;position:relative;border-radius:19px;padding:20px;background:linear-gradient(145deg,#253c58,#152941);border:2px solid var(--line)}.deck.active{border-color:var(--gold);box-shadow:0 0 0 2px #f5ce671b}.deck .kind{color:var(--gold);font-weight:750;font-size:13px;letter-spacing:.04em}.deck-title{font-size:clamp(18px,3vw,23px);line-height:1.22}.deck .sub{font-weight:500;font-size:14px;color:var(--muted)}.deck .track{margin-top:auto;height:6px;background:#3a4d64}.track{width:100%;height:9px;border-radius:99px;background:#324760;overflow:hidden}.fill{height:100%;background:var(--gold);border-radius:99px;transition:width .25s}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.config{display:grid;grid-template-columns:1fr 1fr;gap:15px}label{display:block;font-weight:650;margin-bottom:6px}select{width:100%;color:var(--text);background:#0d2039;border:1px solid #526883;padding:9px;border-radius:10px}.start{width:100%;margin-top:16px;font-size:17px}.tiny{font-size:13px}.heading-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.heading-row h2{margin:0}.smallbtn{min-height:42px;font-size:14px;padding:8px 12px}.stats{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:0 0 10px}.stat-good{color:var(--green)}.stat-again{color:var(--red)}.flash{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;border:1px solid #55718c;border-radius:25px;min-height:300px;padding:34px 26px;position:relative;overflow:hidden;background:linear-gradient(155deg,#24466b,#192c47 65%);margin:18px 0 12px;box-shadow:0 12px 32px #0003;transition:background .2s,border-color .2s}.flash.answer{background:linear-gradient(145deg,#173f46,#14313d);border-color:#80b8a8}.flash .type{font-size:13px;color:var(--gold);letter-spacing:.1em;font-weight:800;margin-bottom:22px;text-transform:uppercase}.flash.answer .type{color:var(--green)}.flash .cardtext{font-size:clamp(22px,4.5vw,34px);font-weight:740;line-height:1.28;overflow-wrap:break-word;max-width:650px}.flash .tap{margin-top:28px;color:#c7d4e0;font-size:13px;font-weight:500}.flash.animate{animation:reveal .18s ease-out}@keyframes reveal{0%{transform:scale(.985);opacity:.65}100%{transform:scale(1);opacity:1}}.ratings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ratings button{min-height:58px;font-size:16px}.answerhint{text-align:center;font-size:13px;margin:10px 0;color:var(--muted)}.session-meta{font-size:13px;color:var(--muted);margin:10px 0}.summary{text-align:center;padding:30px 18px}.summary .score{font-size:52px;color:var(--gold);font-weight:850;line-height:1.05;margin:20px 0}.summary-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.summary-actions button{flex:1;min-width:150px}.source{margin-top:26px;color:var(--muted);font-size:13px}.source summary{cursor:pointer;font-weight:700;min-height:36px}.source ul{padding-left:18px;margin:5px 0 12px}.footer{border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:center}.linkbutton{border:none;background:none;color:var(--muted);font-size:12px;padding:4px;text-decoration:underline;min-height:36px}.hidden,[hidden]{display:none!important}@media(max-width:560px){.shell{padding:0 14px 20px}header{padding:18px 0;gap:10px}.place{display:none}.logo{width:45px;height:45px;font-size:24px}.grid{grid-template-columns:1fr;margin:18px 0;gap:10px}.deck{min-height:125px;padding:16px}.config{grid-template-columns:1fr;gap:10px}.panel{padding:16px}.flash{min-height:310px;padding:27px 17px}.ratings{gap:8px}.ratings button{padding:11px 6px;font-size:15px}.footer{align-items:flex-start}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="logo" aria-hidden="true">✓</div><div><div class="brand">FOCO <strong>&amp;</strong> APROVAÇÃO</div><div class="credit">Curso Preparatório · Organizado pelo professor Willberth Galeno</div></div><div class="place">São Bernardo – MA<br>SEDUC-MA</div></header>
+<main>
+<section id="home">
+<h1>Central de Flashcards</h1>
+<p class="intro muted">Tente responder de memória, vire o cartão e avalie seu aprendizado. Os cartões difíceis voltam na mesma sessão.</p>
+<div class="grid" role="group" aria-label="Escolha a disciplina">
+<button id="deckH" class="deck active" aria-pressed="true" data-deck="H"><span class="kind">HISTÓRIA &amp; GEOGRAFIA</span><span class="deck-title">Maranhão</span><span class="sub">Professor Fabrício · 50 cartões</span><span class="sub" id="progressH">0 de 50 memorizados</span><span class="track" aria-hidden="true"><span class="fill" id="barH" style="display:block;width:0%"></span></span></button>
+<button id="deckI" class="deck" aria-pressed="false" data-deck="I"><span class="kind">INFORMÁTICA</span><span class="deck-title">Noções de Informática</span><span class="sub">Professor Rafael · 50 cartões</span><span class="sub" id="progressI">0 de 50 memorizados</span><span class="track" aria-hidden="true"><span class="fill" id="barI" style="display:block;width:0%"></span></span></button>
+</div>
+<div class="panel">
+<div class="config"><div><label for="topic">Assunto</label><select id="topic"></select></div><div><label for="mode">Modo de estudo</label><select id="mode"><option value="all">Todos os cartões</option><option value="pending">Ainda não memorizados</option><option value="review">Marcados para revisar</option></select></div></div>
+<button class="primary start" id="start">Começar revisão</button>
+<p class="tiny muted" id="selectionInfo" aria-live="polite" style="margin:10px 0 0"></p>
+</div>
+<details class="source"><summary>Como estudar e materiais de referência</summary><p>Reserve 5 a 10 minutos por dia. Responda antes de virar o cartão; marque sua dificuldade com sinceridade. As perguntas são autorais, baseadas nos materiais didáticos dos encontros 1 e 2, não são questões oficiais da FCC.</p><ul><li>História e Geografia do Maranhão — caderno docente do Professor Fabrício.</li><li>Informática — caderno docente do Professor Rafael.</li><li>Apostila do aluno — Encontro 02, Foco &amp; Aprovação.</li></ul><p>O progresso fica salvo neste navegador, quando o armazenamento local está disponível. Não é necessário cadastro.</p></details>
+</section>
+<section id="study" hidden>
+<div class="heading-row"><h2 id="subjectHeading"></h2><button id="finish" class="secondary smallbtn">Encerrar</button></div>
+<div class="stats"><span id="count">0/0 memorizados</span><span class="stat-good" id="rightCount">✓ 0 nesta sessão</span><span class="stat-again" id="againCount">↻ 0 revisões</span></div>
+<div class="track" role="progressbar" aria-label="Progresso da sessão" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sessionTrack"><div class="fill" id="sessionBar"></div></div>
+<div class="session-meta" id="topicLabel"></div>
+<button id="flash" class="flash" aria-label="Virar cartão para revelar a resposta"><span class="type" id="faceLabel">PERGUNTA</span><span class="cardtext" id="cardText" aria-live="polite"></span><span class="tap" id="tapLabel">Toque para revelar a resposta</span></button>
+<div class="ratings"><button class="again" id="review" disabled>↻ Preciso revisar</button><button class="good" id="known" disabled>✓ Já memorizei</button></div>
+<p class="answerhint" id="answerHint">Vire o cartão antes de avaliar seu aprendizado.</p>
+</section>
+<section id="summary" class="panel summary" hidden><h2 id="summaryTitle">Revisão concluída!</h2><div class="score" id="summaryScore"></div><p id="summaryText"></p><p class="muted" id="summaryNote"></p><div class="summary-actions"><button class="secondary" id="goHome">Escolher disciplina</button><button class="primary" id="retry">Revisar pendências</button></div></section>
+</main>
+<footer class="footer"><span>Foco &amp; Aprovação · São Bernardo – MA</span><button class="linkbutton" id="reset">Limpar progresso</button></footer>
+</div>
+<script>
+'use strict';
+// Para acrescentar novos cartões, inclua objetos no banco abaixo com IDs únicos.
+const CARDS = [
+  {
+    "id": "H01",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "Quando ocorreu a França Equinocial?",
+    "a": "De 1612 a 1615, no Maranhão."
+  },
+  {
+    "id": "H02",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "Qual cidade está diretamente associada à França Equinocial?",
+    "a": "São Luís, na ilha de Upaon-Açu."
+  },
+  {
+    "id": "H03",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "Quem liderou o empreendimento francês no Maranhão?",
+    "a": "Daniel de La Touche, senhor de La Ravardière."
+  },
+  {
+    "id": "H04",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "Em que ano ocorreu a Batalha de Guaxenduba?",
+    "a": "1614, no contexto da disputa entre portugueses e franceses."
+  },
+  {
+    "id": "H05",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "Em que ano os franceses foram expulsos do Maranhão?",
+    "a": "1615."
+  },
+  {
+    "id": "H06",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "Que cidade foi fundada em 1616 na região amazônica?",
+    "a": "Belém, reforçando a presença portuguesa na foz do Amazonas."
+  },
+  {
+    "id": "H07",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "Em que ano foi criado o Estado do Maranhão?",
+    "a": "1621."
+  },
+  {
+    "id": "H08",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "Qual foi a sede inicial do Estado do Maranhão?",
+    "a": "São Luís."
+  },
+  {
+    "id": "H09",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "Por que a Coroa criou o Estado do Maranhão separado do Estado do Brasil?",
+    "a": "Para facilitar administração, defesa, ocupação e comunicação marítima do norte colonial."
+  },
+  {
+    "id": "H10",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "A separação administrativa de 1621 significou independência de Portugal?",
+    "a": "Não. Ambos os Estados continuaram subordinados à Coroa portuguesa."
+  },
+  {
+    "id": "H11",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "O que ocorreu na reorganização administrativa de 1751?",
+    "a": "Formou-se o Estado do Grão-Pará e Maranhão, com sede em Belém."
+  },
+  {
+    "id": "H12",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "Onde ocorreu a França Antártica, em contraste com a Equinocial?",
+    "a": "Na região da baía de Guanabara, no atual Rio de Janeiro."
+  },
+  {
+    "id": "H13",
+    "deck": "H",
+    "topic": "Colonização",
+    "q": "Os povos indígenas foram apenas espectadores da colonização?",
+    "a": "Não. Tiveram interesses próprios, estabeleceram alianças e promoveram resistências."
+  },
+  {
+    "id": "H14",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "Em que ano foi criada a Companhia Geral de Comércio do Grão-Pará e Maranhão?",
+    "a": "1755."
+  },
+  {
+    "id": "H15",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "A Companhia de 1755 integrou quais reformas?",
+    "a": "As reformas pombalinas, voltadas ao fortalecimento do controle português."
+  },
+  {
+    "id": "H16",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "Quais produtos ganharam destaque na agroexportação colonial maranhense?",
+    "a": "Algodão e arroz."
+  },
+  {
+    "id": "H17",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "O que significa monopólio comercial?",
+    "a": "Controle exclusivo ou privilegiado de determinada atividade comercial, em oposição à livre concorrência."
+  },
+  {
+    "id": "H18",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "A Companhia de 1755 defendia livre concorrência irrestrita?",
+    "a": "Não. Possuía privilégios monopolistas no comércio e na navegação."
+  },
+  {
+    "id": "H19",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "Como a Companhia favoreceu a produção regional?",
+    "a": "Forneceu crédito, insumos e intensificou o tráfico de africanos escravizados."
+  },
+  {
+    "id": "H20",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "Qual porto escoava produtos das áreas produtoras coloniais maranhenses?",
+    "a": "O porto de São Luís."
+  },
+  {
+    "id": "H21",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "Como as áreas produtoras do interior se conectavam ao litoral colonial?",
+    "a": "Por rotas fluviais e marítimas que facilitavam a circulação de mercadorias."
+  },
+  {
+    "id": "H22",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "O aumento das exportações eliminou a escravidão?",
+    "a": "Não. A expansão agroexportadora coexistiu com a exploração do trabalho escravizado."
+  },
+  {
+    "id": "H23",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "O crescimento econômico colonial garantiu distribuição igualitária de riqueza?",
+    "a": "Não. Houve concentração de riqueza e de terras."
+  },
+  {
+    "id": "H24",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "A Companhia de 1755 causou a Revolta de Beckman?",
+    "a": "Não. A revolta ocorreu em 1684, em outro contexto comercial."
+  },
+  {
+    "id": "H25",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "Qual sequência cronológica liga França Equinocial, Estado do Maranhão e Companhia?",
+    "a": "1612–1615 → 1621 → 1755."
+  },
+  {
+    "id": "H26",
+    "deck": "H",
+    "topic": "Economia colonial",
+    "q": "Em que ano terminou o monopólio da Companhia pombalina?",
+    "a": "1778."
+  },
+  {
+    "id": "H27",
+    "deck": "H",
+    "topic": "Vegetação",
+    "q": "A Mata dos Cocais é um bioma oficial independente?",
+    "a": "Não. É uma formação vegetal de transição entre grandes domínios naturais."
+  },
+  {
+    "id": "H28",
+    "deck": "H",
+    "topic": "Vegetação",
+    "q": "Quais duas palmeiras caracterizam a Mata dos Cocais?",
+    "a": "Babaçu e carnaúba."
+  },
+  {
+    "id": "H29",
+    "deck": "H",
+    "topic": "Vegetação",
+    "q": "Quais grandes biomas brasileiros ocorrem no Maranhão?",
+    "a": "Amazônia, Cerrado e Caatinga."
+  },
+  {
+    "id": "H30",
+    "deck": "H",
+    "topic": "Vegetação",
+    "q": "Qual produto é extraído das amêndoas do babaçu?",
+    "a": "Óleo."
+  },
+  {
+    "id": "H31",
+    "deck": "H",
+    "topic": "Vegetação",
+    "q": "Qual produto caracteriza o aproveitamento da carnaúba?",
+    "a": "Cera."
+  },
+  {
+    "id": "H32",
+    "deck": "H",
+    "topic": "Vegetação",
+    "q": "Qual atividade econômica tradicional está associada à Mata dos Cocais?",
+    "a": "Extrativismo vegetal, importante para a renda familiar."
+  },
+  {
+    "id": "H33",
+    "deck": "H",
+    "topic": "Hidrografia",
+    "q": "O que é uma bacia hidrográfica?",
+    "a": "Área drenada por um rio principal e seus afluentes, delimitada por divisores de águas."
+  },
+  {
+    "id": "H34",
+    "deck": "H",
+    "topic": "Hidrografia",
+    "q": "De qual rio o Pindaré é afluente?",
+    "a": "Do Mearim."
+  },
+  {
+    "id": "H35",
+    "deck": "H",
+    "topic": "Hidrografia",
+    "q": "Qual rio marca parte da divisa entre Maranhão e Piauí?",
+    "a": "Parnaíba."
+  },
+  {
+    "id": "H36",
+    "deck": "H",
+    "topic": "Hidrografia",
+    "q": "Qual rio marca parte da divisa entre Maranhão e Pará?",
+    "a": "Gurupi."
+  },
+  {
+    "id": "H37",
+    "deck": "H",
+    "topic": "Hidrografia",
+    "q": "O que significa montante?",
+    "a": "Sentido em direção à nascente do rio."
+  },
+  {
+    "id": "H38",
+    "deck": "H",
+    "topic": "Hidrografia",
+    "q": "O que significa jusante?",
+    "a": "Sentido em direção à foz do rio."
+  },
+  {
+    "id": "H39",
+    "deck": "H",
+    "topic": "Hidrografia",
+    "q": "O que é assoreamento?",
+    "a": "Acúmulo de sedimentos no leito de rios e outros corpos d’água."
+  },
+  {
+    "id": "H40",
+    "deck": "H",
+    "topic": "Litoral",
+    "q": "O que caracteriza as Reentrâncias Maranhenses no oeste do litoral?",
+    "a": "Litoral recortado, baías, canais de maré e extensos manguezais."
+  },
+  {
+    "id": "H41",
+    "deck": "H",
+    "topic": "Litoral",
+    "q": "O que marca a paisagem dos Lençóis Maranhenses?",
+    "a": "Dunas arenosas e lagoas interdunares sazonais."
+  },
+  {
+    "id": "H42",
+    "deck": "H",
+    "topic": "Litoral",
+    "q": "Qual agente transporta a areia e modela as dunas?",
+    "a": "O vento, por ação eólica."
+  },
+  {
+    "id": "H43",
+    "deck": "H",
+    "topic": "Litoral",
+    "q": "Por que as lagoas dos Lençóis variam ao longo do ano?",
+    "a": "Dependem principalmente das chuvas e das condições hídricas sazonais."
+  },
+  {
+    "id": "H44",
+    "deck": "H",
+    "topic": "Litoral",
+    "q": "Onde se situa o Delta do Parnaíba?",
+    "a": "Na região da divisa entre Maranhão e Piauí."
+  },
+  {
+    "id": "H45",
+    "deck": "H",
+    "topic": "Geografia agrária",
+    "q": "O que significa MATOPIBA?",
+    "a": "Maranhão, Tocantins, Piauí e Bahia, em um recorte regional."
+  },
+  {
+    "id": "H46",
+    "deck": "H",
+    "topic": "Geografia agrária",
+    "q": "Qual bioma predomina no MATOPIBA?",
+    "a": "Cerrado."
+  },
+  {
+    "id": "H47",
+    "deck": "H",
+    "topic": "Geografia agrária",
+    "q": "Qual município do sul do Maranhão é polo da agricultura moderna?",
+    "a": "Balsas."
+  },
+  {
+    "id": "H48",
+    "deck": "H",
+    "topic": "Geografia agrária",
+    "q": "Quais impactos podem acompanhar a expansão agrícola no Cerrado?",
+    "a": "Desmatamento, pressão sobre recursos hídricos e conflitos fundiários."
+  },
+  {
+    "id": "H49",
+    "deck": "H",
+    "topic": "Geografia agrária",
+    "q": "Qual estrutura portuária é importante à exportação de grãos maranhenses?",
+    "a": "O Complexo Portuário do Itaqui, em São Luís."
+  },
+  {
+    "id": "H50",
+    "deck": "H",
+    "topic": "Geografia agrária",
+    "q": "O que reivindica o movimento Babaçu Livre?",
+    "a": "Acesso aos babaçuais e sua preservação, fortalecendo o trabalho e a renda das quebradeiras."
+  },
+  {
+    "id": "I01",
+    "deck": "I",
+    "topic": "Segurança da informação",
+    "q": "Quais são os três pilares clássicos da segurança da informação?",
+    "a": "Confidencialidade, integridade e disponibilidade (CID)."
+  },
+  {
+    "id": "I02",
+    "deck": "I",
+    "topic": "Segurança da informação",
+    "q": "O que significa confidencialidade?",
+    "a": "Impedir acesso ou divulgação não autorizada de informações."
+  },
+  {
+    "id": "I03",
+    "deck": "I",
+    "topic": "Segurança da informação",
+    "q": "O que significa integridade?",
+    "a": "Proteger a informação contra alterações indevidas."
+  },
+  {
+    "id": "I04",
+    "deck": "I",
+    "topic": "Segurança da informação",
+    "q": "O que significa disponibilidade?",
+    "a": "Garantir acesso à informação quando necessário, a usuários autorizados."
+  },
+  {
+    "id": "I05",
+    "deck": "I",
+    "topic": "Segurança da informação",
+    "q": "Uma planilha foi alterada sem autorização. Qual princípio foi afetado?",
+    "a": "Integridade."
+  },
+  {
+    "id": "I06",
+    "deck": "I",
+    "topic": "Segurança da informação",
+    "q": "Um sistema ficou inacessível a pessoas autorizadas. Qual princípio foi afetado?",
+    "a": "Disponibilidade."
+  },
+  {
+    "id": "I07",
+    "deck": "I",
+    "topic": "Segurança da informação",
+    "q": "Uma senha vazou para terceiros. Qual princípio foi comprometido?",
+    "a": "Confidencialidade."
+  },
+  {
+    "id": "I08",
+    "deck": "I",
+    "topic": "Ameaças digitais",
+    "q": "O que é phishing?",
+    "a": "Fraude que usa mensagens, páginas ou links enganosos para obter dados ou induzir ações."
+  },
+  {
+    "id": "I09",
+    "deck": "I",
+    "topic": "Ameaças digitais",
+    "q": "Uma mensagem pede senha com urgência simulando a SEDUC. Como agir?",
+    "a": "Não clicar nem informar senha; confirmar pelo canal institucional conhecido."
+  },
+  {
+    "id": "I10",
+    "deck": "I",
+    "topic": "Ameaças digitais",
+    "q": "O que é malware?",
+    "a": "Software malicioso criado para causar danos, obter dados ou comprometer sistemas."
+  },
+  {
+    "id": "I11",
+    "deck": "I",
+    "topic": "Ameaças digitais",
+    "q": "O que caracteriza um vírus digital?",
+    "a": "Infecta arquivos ou outros programas hospedeiros."
+  },
+  {
+    "id": "I12",
+    "deck": "I",
+    "topic": "Ameaças digitais",
+    "q": "O que caracteriza um worm?",
+    "a": "É capaz de se autopropagar, inclusive por redes."
+  },
+  {
+    "id": "I13",
+    "deck": "I",
+    "topic": "Ameaças digitais",
+    "q": "O que caracteriza um Cavalo de Troia?",
+    "a": "Disfarça-se de programa legítimo para realizar ações maliciosas."
+  },
+  {
+    "id": "I14",
+    "deck": "I",
+    "topic": "Ameaças digitais",
+    "q": "O que caracteriza um ransomware?",
+    "a": "Bloqueia acesso ou cifra dados e exige resgate."
+  },
+  {
+    "id": "I15",
+    "deck": "I",
+    "topic": "Ameaças digitais",
+    "q": "O que caracteriza um spyware?",
+    "a": "Espiona atividades ou coleta informações sem autorização."
+  },
+  {
+    "id": "I16",
+    "deck": "I",
+    "topic": "Ameaças digitais",
+    "q": "Qual é a função de um keylogger?",
+    "a": "Registrar as teclas digitadas."
+  },
+  {
+    "id": "I17",
+    "deck": "I",
+    "topic": "Ameaças digitais",
+    "q": "Um arquivo Notas.xlsx.exe é necessariamente uma planilha?",
+    "a": "Não. A extensão final .exe indica um executável; não o execute sem verificar."
+  },
+  {
+    "id": "I18",
+    "deck": "I",
+    "topic": "Ameaças digitais",
+    "q": "Pagar o resgate de ransomware garante recuperar os arquivos?",
+    "a": "Não. O pagamento não garante a recuperação."
+  },
+  {
+    "id": "I19",
+    "deck": "I",
+    "topic": "Backup",
+    "q": "O que é backup?",
+    "a": "Cópia de segurança destinada à recuperação de dados."
+  },
+  {
+    "id": "I20",
+    "deck": "I",
+    "topic": "Backup",
+    "q": "Sincronização em nuvem sempre substitui um backup independente?",
+    "a": "Não. Exclusões e alterações também podem ser sincronizadas."
+  },
+  {
+    "id": "I21",
+    "deck": "I",
+    "topic": "Backup",
+    "q": "O que é backup completo?",
+    "a": "Copia todos os dados selecionados."
+  },
+  {
+    "id": "I22",
+    "deck": "I",
+    "topic": "Backup",
+    "q": "O que é backup incremental tradicional?",
+    "a": "Copia as alterações desde o backup anterior da cadeia."
+  },
+  {
+    "id": "I23",
+    "deck": "I",
+    "topic": "Backup",
+    "q": "O que é backup diferencial tradicional?",
+    "a": "Copia as alterações desde o último backup completo."
+  },
+  {
+    "id": "I24",
+    "deck": "I",
+    "topic": "Backup",
+    "q": "Como restaurar backups incrementais tradicionais?",
+    "a": "Último completo e todos os incrementais posteriores necessários, na ordem."
+  },
+  {
+    "id": "I25",
+    "deck": "I",
+    "topic": "Backup",
+    "q": "Como restaurar backups diferenciais tradicionais?",
+    "a": "Último completo e o diferencial mais recente necessário."
+  },
+  {
+    "id": "I26",
+    "deck": "I",
+    "topic": "Backup",
+    "q": "O que recomenda a regra 3-2-1 de backup?",
+    "a": "Três cópias, dois tipos de mídia e uma cópia em local separado."
+  },
+  {
+    "id": "I27",
+    "deck": "I",
+    "topic": "Backup",
+    "q": "Por que manter backup offline ou imutável?",
+    "a": "Para reduzir o risco de alteração ou destruição da cópia por ataques."
+  },
+  {
+    "id": "I28",
+    "deck": "I",
+    "topic": "Backup",
+    "q": "Backup impede necessariamente uma infecção por malware?",
+    "a": "Não. Ele auxilia a recuperação, mas não substitui a prevenção."
+  },
+  {
+    "id": "I29",
+    "deck": "I",
+    "topic": "Autenticação e navegação",
+    "q": "O que é autenticação em dois fatores (2FA)?",
+    "a": "Uso de duas categorias distintas de fatores para verificar identidade."
+  },
+  {
+    "id": "I30",
+    "deck": "I",
+    "topic": "Autenticação e navegação",
+    "q": "Quais são as três categorias clássicas de fatores de autenticação?",
+    "a": "Conhecimento (senha), posse (token) e inerência (biometria)."
+  },
+  {
+    "id": "I31",
+    "deck": "I",
+    "topic": "Autenticação e navegação",
+    "q": "Senha mais PIN constituem necessariamente 2FA?",
+    "a": "Não. Ambos são fatores de conhecimento."
+  },
+  {
+    "id": "I32",
+    "deck": "I",
+    "topic": "Autenticação e navegação",
+    "q": "Senha e token de segurança podem constituir 2FA?",
+    "a": "Sim. Combinam conhecimento e posse."
+  },
+  {
+    "id": "I33",
+    "deck": "I",
+    "topic": "Autenticação e navegação",
+    "q": "O que a navegação anônima normalmente não mantém após o encerramento?",
+    "a": "O histórico local e os cookies da sessão privativa."
+  },
+  {
+    "id": "I34",
+    "deck": "I",
+    "topic": "Autenticação e navegação",
+    "q": "A navegação anônima torna o usuário invisível ao provedor ou aos sites?",
+    "a": "Não. O modo privativo não garante anonimato na rede."
+  },
+  {
+    "id": "I35",
+    "deck": "I",
+    "topic": "Autenticação e navegação",
+    "q": "O que o protocolo HTTPS protege?",
+    "a": "A comunicação HTTP em trânsito entre cliente e servidor por meio de TLS."
+  },
+  {
+    "id": "I36",
+    "deck": "I",
+    "topic": "Autenticação e navegação",
+    "q": "Uma VPN criptográfica protege qual tráfego?",
+    "a": "O tráfego encaminhado pelo túnel criptografado."
+  },
+  {
+    "id": "I37",
+    "deck": "I",
+    "topic": "Autenticação e navegação",
+    "q": "O cadeado do HTTPS garante que um site seja honesto?",
+    "a": "Não. Indica uma conexão protegida, não a honestidade do conteúdo."
+  },
+  {
+    "id": "I38",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "Qual é a função de uma pasta no Windows?",
+    "a": "Organizar arquivos e subpastas."
+  },
+  {
+    "id": "I39",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "O que indica o caminho de um arquivo?",
+    "a": "Sua localização no sistema de arquivos."
+  },
+  {
+    "id": "I40",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "Qual é a função da extensão de um arquivo?",
+    "a": "Indicar seu tipo ou formato esperado; não garante segurança."
+  },
+  {
+    "id": "I41",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "Trocar a extensão .docx por .pdf converte o arquivo?",
+    "a": "Não. É necessário converter o conteúdo com ferramenta apropriada."
+  },
+  {
+    "id": "I42",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "Qual atalho abre o Explorador de Arquivos?",
+    "a": "Win + E."
+  },
+  {
+    "id": "I43",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "Quais atalhos duplicam um arquivo em outra pasta?",
+    "a": "Ctrl + C (copiar) e Ctrl + V (colar)."
+  },
+  {
+    "id": "I44",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "Quais atalhos movem um arquivo para outra pasta?",
+    "a": "Ctrl + X (recortar) e Ctrl + V (colar)."
+  },
+  {
+    "id": "I45",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "Qual atalho renomeia o item selecionado?",
+    "a": "F2."
+  },
+  {
+    "id": "I46",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "Qual atalho cria uma nova pasta no Explorador?",
+    "a": "Ctrl + Shift + N."
+  },
+  {
+    "id": "I47",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "Qual atalho seleciona todos os itens da pasta?",
+    "a": "Ctrl + A."
+  },
+  {
+    "id": "I48",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "O que acontece normalmente ao pressionar Delete numa unidade local?",
+    "a": "O item vai para a Lixeira, se a operação e as configurações permitirem."
+  },
+  {
+    "id": "I49",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "Qual atalho exclui sem enviar à Lixeira, em condições usuais?",
+    "a": "Shift + Delete."
+  },
+  {
+    "id": "I50",
+    "deck": "I",
+    "topic": "Windows e arquivos",
+    "q": "Renomear um arquivo altera automaticamente seu conteúdo?",
+    "a": "Não. Modifica o nome, não os dados armazenados."
+  }
+];
+const $=id=>document.getElementById(id);
+const NAMES={H:'História e Geografia do Maranhão',I:'Informática'};
+const KEY='foco-aprovacao-flashcards-v1';
+let progress={};
+try { const loaded=JSON.parse(localStorage.getItem(KEY)||'{}'); if(loaded&&typeof loaded==='object'&&!Array.isArray(loaded))progress=loaded; } catch {}
+let deck='H', queue=[], initial=0, completed=0, reviews=0, flipped=false, running=false;
+const status=c=>progress[c.id]||'new';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(progress));}catch{}}
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function visible(view){for(const x of ['home','study','summary'])$(x).hidden=x!==view;$('reset').hidden=view==='study';}
+function options(){const sel=$('topic');sel.replaceChildren(new Option('Todos os assuntos','all'));for(const t of new Set(CARDS.filter(c=>c.deck===deck).map(c=>c.topic)))sel.add(new Option(t,t));}
+function candidates(){return CARDS.filter(c=>c.deck===deck&&($('topic').value==='all'||c.topic===$('topic').value)&&($('mode').value==='all'||($('mode').value==='pending'?status(c)!=='known':status(c)==='review')));}
+function homeStats(){for(const d of ['H','I']){const a=CARDS.filter(c=>c.deck===d), k=a.filter(c=>status(c)==='known').length;$('progress'+d).textContent=k+' de '+a.length+' memorizados';$('bar'+d).style.width=100*k/a.length+'%';}const n=candidates().length;$('selectionInfo').textContent=n===0?'Nenhum cartão nesta seleção. Escolha outro modo ou assunto.':n+' '+(n===1?'cartão disponível.':'cartões disponíveis.')+' Ordem aleatória a cada sessão.';$('start').disabled=!n;}
+function selectDeck(d){deck=d;for(const v of ['H','I']){$('deck'+v).classList.toggle('active',d===v);$('deck'+v).setAttribute('aria-pressed',String(d===v));}options();homeStats();}
+function begin(list){if(!list.length)return;queue=shuffle(list);initial=queue.length;completed=0;reviews=0;running=true;visible('study');$('subjectHeading').textContent=NAMES[deck];showCard();$('flash').focus();}
+function updateStats(){const percent=initial?Math.round(completed/initial*100):0;$('count').textContent=completed+' de '+initial+' nesta sessão';$('rightCount').textContent='✓ '+completed+(completed===1?' memorizado':' memorizados');$('againCount').textContent='↻ '+reviews+(reviews===1?' revisão':' revisões');$('sessionTrack').setAttribute('aria-valuenow',String(percent));$('sessionBar').style.width=percent+'%';}
+function renderFace(){const c=queue[0];if(!c)return;$('cardText').textContent=flipped?c.a:c.q;$('faceLabel').textContent=flipped?'RESPOSTA':'PERGUNTA';$('tapLabel').textContent=flipped?'Toque para voltar à pergunta':'Toque para revelar a resposta';$('flash').setAttribute('aria-label',flipped?'Virar cartão para voltar à pergunta':'Virar cartão para revelar a resposta');$('flash').classList.toggle('answer',flipped);$('review').disabled=!flipped;$('known').disabled=!flipped;$('answerHint').textContent=flipped?'Você lembrou a resposta sem consultar?':'Vire o cartão antes de avaliar seu aprendizado.';}
+function showCard(){flipped=false;$('topicLabel').textContent=queue[0].topic+' · '+queue.length+' '+(queue.length===1?'cartão restante':'cartões restantes');renderFace();updateStats();}
+function flip(){if(!running||!queue.length)return;flipped=!flipped;renderFace();$('flash').classList.remove('animate');void $('flash').offsetWidth;$('flash').classList.add('animate');}
+function rate(ok){if(!running||!flipped||!queue.length)return;const c=queue.shift();progress[c.id]=ok?'known':'review';save();if(ok){completed++;}else{reviews++;queue.push(c);}if(queue.length){showCard();$('flash').focus();}else{end(true);}}
+function end(done){running=false;visible('summary');$('summaryTitle').textContent=done?'Revisão concluída!':'Sessão encerrada';$('summaryScore').textContent=completed+' / '+initial;$('summaryText').textContent='Cartões memorizados nesta sessão: '+completed+'.';$('summaryNote').textContent=done?'Muito bem! Retome a revisão em outro dia para consolidar o conteúdo.':queue.length+' cartão(ões) ainda pendentes nesta sessão. As avaliações já feitas foram salvas.';$('retry').hidden=queue.length===0;$('goHome').focus();}
+for(const d of ['H','I'])$('deck'+d).addEventListener('click',()=>selectDeck(d));
+$('topic').addEventListener('change',homeStats);$('mode').addEventListener('change',homeStats);
+$('start').addEventListener('click',()=>begin(candidates()));
+$('flash').addEventListener('click',flip);$('known').addEventListener('click',()=>rate(true));$('review').addEventListener('click',()=>rate(false));
+$('finish').addEventListener('click',()=>end(false));$('retry').addEventListener('click',()=>begin(queue));$('goHome').addEventListener('click',()=>{visible('home');homeStats();$('start').focus();});
+$('reset').addEventListener('click',()=>{if(confirm('Deseja apagar todo o progresso salvo neste navegador?')){progress={};save();visible('home');homeStats();}});
+document.addEventListener('keydown',e=>{if(!running||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;if(e.key==='1'&&flipped){e.preventDefault();rate(false);}if(e.key==='2'&&flipped){e.preventDefault();rate(true);}});
+selectDeck('H');
+</script>
+</body>
+</html>
